@@ -1,0 +1,3029 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2d5a27">
+<meta name="description" content="Riz Local — Riz 100% ivoirien, du champ à votre table. Livraison partout en Côte d'Ivoire. Paiement Mobile Money.">
+<title>Riz Local — Riz 100% Ivoirien</title>
+
+<!--
+  ═══════════════════════════════════════════
+  IMAGE PLACEHOLDERS — UNSPLASH
+  Replace these URLs with your own images.
+  Search "UNSPLASH PLACEHOLDER" in this file.
+  Current images use ?w=800&q=80 for mobile.
+  ═══════════════════════════════════════════
+-->
+
+<!--
+  ═══════════════════════════════════════════
+  CONTENT SECURITY POLICY
+  ═══════════════════════════════════════════
+-->
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  script-src 'self' 'unsafe-inline';
+  style-src 'self' 'unsafe-inline';
+  img-src 'self' https://images.unsplash.com data:;
+  connect-src 'self';
+  frame-src 'none';
+  form-action 'self';
+  base-uri 'self';
+">
+
+<style>
+/* ═══════════════════════════════════════════
+   CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+   Edit these to match your brand.
+   ═══════════════════════════════════════════ */
+:root {
+  /* Brand Colors — Replace with your palette */
+  --color-primary: #2d5a27;
+  --color-primary-dark: #1e3d1a;
+  --color-primary-light: #4a8c3f;
+  --color-accent: #e8b84b;
+  --color-accent-dark: #c49a2f;
+
+  /* Neutrals */
+  --color-bg: #fafaf8;
+  --color-surface: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-secondary: #5c5c5c;
+  --color-text-muted: #8c8c8c;
+  --color-border: #e8e8e4;
+
+  /* Feedback */
+  --color-success: #2e7d32;
+  --color-error: #c62828;
+  --color-warning: #f57c00;
+
+  /* Spacing Scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Typography */
+  --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 2.5rem;
+  --line-height: 1.6;
+
+  /* Layout */
+  --max-width: 480px;
+
+  /* Border Radius — Tight, not AI-style pills */
+  --radius-btn: 4px;
+  --radius-card: 8px;
+  --radius-chip: 4px;
+  --radius-input: 4px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE STYLES
+   ═══════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background: var(--color-bg);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-size: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input, textarea {
+  font-family: inherit;
+  font-size: var(--font-size-md);
+  -webkit-appearance: none;
+  border-radius: var(--radius-input);
+}
+
+ul { list-style: none; }
+
+/* ═══════════════════════════════════════════
+   UTILITY: Screen reader only
+   ═══════════════════════════════════════════ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+/* ═══════════════════════════════════════════
+   PAGE CONTAINER (SPA)
+   ═══════════════════════════════════════════ */
+.page {
+  display: none;
+  padding: var(--space-md);
+  padding-top: 72px;
+  padding-bottom: var(--space-2xl);
+  animation: fadeIn var(--transition-normal);
+}
+
+.page.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   STICKY HEADER
+   ═══════════════════════════════════════════ */
+.header {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--max-width);
+  background: rgba(250,250,248,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  height: 60px;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 700;
+  font-size: var(--font-size-lg);
+  color: var(--color-primary);
+}
+
+.header__logo-icon { font-size: var(--font-size-xl); }
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.header__cart-btn {
+  position: relative;
+  font-size: var(--font-size-xl);
+  padding: var(--space-xs);
+}
+
+.header__cart-count {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  transition: transform var(--transition-fast);
+}
+
+.header__cart-count.bump { transform: scale(1.3); }
+
+.header__menu-btn {
+  font-size: var(--font-size-xl);
+  padding: var(--space-xs);
+}
+
+/* ═══════════════════════════════════════════
+   HAMBURGER MENU OVERLAY
+   ═══════════════════════════════════════════ */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+}
+
+.menu-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menu-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 80%;
+  max-width: 360px;
+  height: 100%;
+  height: 100dvh;
+  background: var(--color-surface);
+  z-index: 201;
+  padding: var(--space-xl);
+  transform: translateX(100%);
+  transition: transform var(--transition-normal);
+}
+
+.menu-overlay.open .menu-panel { transform: translateX(0); }
+
+.menu-panel__close {
+  display: block;
+  margin-left: auto;
+  font-size: var(--font-size-xl);
+  padding: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.menu-panel__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.menu-panel__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-btn);
+  font-size: var(--font-size-lg);
+  transition: background var(--transition-fast);
+}
+
+.menu-panel__link:hover,
+.menu-panel__link:focus-visible {
+  background: var(--color-bg);
+}
+
+.menu-panel__link-icon { font-size: var(--font-size-lg); }
+
+/* ═══════════════════════════════════════════
+   BUTTONS — Tight 4px radius, no AI pills
+   ═══════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-xl);
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  font-size: var(--font-size-md);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  min-height: 48px;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background: var(--color-primary-dark);
+}
+
+.btn--accent {
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+.btn--accent:hover,
+.btn--accent:focus-visible {
+  background: var(--color-accent-dark);
+}
+
+.btn--outline {
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  background: transparent;
+}
+
+.btn--outline:hover,
+.btn--outline:focus-visible {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn--whatsapp {
+  background: #25D366;
+  color: #fff;
+}
+
+.btn--whatsapp:hover,
+.btn--whatsapp:focus-visible {
+  background: #1ea952;
+}
+
+.btn--block { width: 100%; }
+.btn--lg { padding: var(--space-lg) var(--space-xl); font-size: var(--font-size-lg); }
+.btn--sm { padding: var(--space-sm) var(--space-md); font-size: var(--font-size-sm); min-height: 36px; }
+
+.btn--checkmark {
+  background: var(--color-success) !important;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════ */
+.hero {
+  text-align: center;
+  padding: var(--space-lg) 0;
+}
+
+.hero__badges {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-md);
+}
+
+.hero__badge {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-btn);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.hero__title {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: var(--space-sm);
+  line-height: 1.2;
+}
+
+.hero__subtitle {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-lg);
+}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIAL SNIPPET (HOMEPAGE, ABOVE FOLD)
+   ═══════════════════════════════════════════ */
+.testimonial-snippet {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+  text-align: center;
+  border-left: 4px solid var(--color-accent);
+}
+
+.testimonial-snippet__quote {
+  font-style: italic;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.testimonial-snippet__author {
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+/* ═══════════════════════════════════════════
+   VALUE PROPS
+   ═══════════════════════════════════════════ */
+.value-props {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.value-prop {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-md);
+  text-align: center;
+}
+
+.value-prop__icon { font-size: var(--font-size-2xl); margin-bottom: var(--space-xs); }
+.value-prop__title { font-weight: 700; font-size: var(--font-size-sm); margin-bottom: 2px; }
+.value-prop__desc { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+
+/* ═══════════════════════════════════════════
+   PRODUCT CARDS
+   ═══════════════════════════════════════════ */
+.products-section { margin-bottom: var(--space-lg); }
+
+.products-section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+.products-section__title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.product-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  transition: box-shadow var(--transition-fast);
+}
+
+.product-card:hover { box-shadow: var(--shadow-md); }
+
+.product-card--hero {
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--shadow-md);
+  transform: scale(1.02);
+}
+
+.product-card__badge {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  padding: 2px var(--space-sm);
+  border-radius: var(--radius-btn);
+  margin-bottom: var(--space-sm);
+}
+
+.product-card__image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: var(--radius-chip);
+  margin-bottom: var(--space-md);
+  background: #f0f0ec;
+  cursor: pointer;
+}
+
+.product-card__title {
+  font-weight: 700;
+  font-size: var(--font-size-md);
+  margin-bottom: var(--space-xs);
+}
+
+.product-card__rating {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}
+
+.product-card__rating-stars { color: var(--color-accent); }
+
+.product-card__packages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.product-card__package-chip {
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-chip);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  background: var(--color-surface);
+}
+
+.product-card__package-chip.selected {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+.product-card__qty-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.product-card__stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-chip);
+  padding: 4px;
+}
+
+.product-card__stepper-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-lg);
+  background: var(--color-bg);
+  transition: background var(--transition-fast);
+}
+
+.product-card__stepper-btn:hover { background: var(--color-border); }
+.product-card__stepper-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.product-card__stepper-value {
+  font-weight: 700;
+  min-width: 24px;
+  text-align: center;
+}
+
+.product-card__total {
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-left: auto;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION BANNERS
+   ═══════════════════════════════════════════ */
+.section-banner {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.section-banner--urgent {
+  background: #fff8e8;
+  border-color: var(--color-accent);
+}
+
+.section-banner--b2b {
+  background: linear-gradient(135deg, #f0f4ef, #e8ede4);
+  border-color: var(--color-primary-light);
+}
+
+.section-banner__title {
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+}
+
+.section-banner__text {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-md);
+}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS CAROUSEL (HOMEPAGE)
+   ═══════════════════════════════════════════ */
+.testimonial-carousel {
+  margin-bottom: var(--space-lg);
+}
+
+.testimonial-carousel__title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+.testimonial-carousel__track {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: var(--space-sm);
+  scrollbar-width: none;
+}
+
+.testimonial-carousel__track::-webkit-scrollbar { display: none; }
+
+.testimonial-card {
+  flex: 0 0 85%;
+  scroll-snap-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+}
+
+.testimonial-card__stars { color: var(--color-accent); margin-bottom: var(--space-sm); }
+.testimonial-card__text { color: var(--color-text-secondary); font-style: italic; margin-bottom: var(--space-sm); }
+.testimonial-card__author { font-weight: 600; font-size: var(--font-size-sm); }
+
+.testimonial-carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.testimonial-carousel__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border);
+  transition: background var(--transition-fast);
+}
+
+.testimonial-carousel__dot.active { background: var(--color-primary); }
+
+/* ═══════════════════════════════════════════
+   CONTACT SNIPPET (HOMEPAGE)
+   ═══════════════════════════════════════════ */
+.contact-snippet {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.contact-snippet__title {
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+.contact-snippet__info {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.contact-snippet__actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+.footer {
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-lg);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.footer__link {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.footer__link:hover { color: var(--color-primary); }
+
+.footer__bottom {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* ═══════════════════════════════════════════
+   PRODUCT DETAIL PAGE
+   ═══════════════════════════════════════════ */
+.product-detail__carousel {
+  position: relative;
+  margin-bottom: var(--space-lg);
+}
+
+.product-detail__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-radius: var(--radius-card);
+}
+
+.product-detail__track::-webkit-scrollbar { display: none; }
+
+.product-detail__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+.product-detail__slide img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+.product-detail__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.product-detail__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+
+.product-detail__dot.active { background: var(--color-primary); }
+
+.product-detail__title {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  margin-bottom: var(--space-sm);
+}
+
+.product-detail__rating {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}
+
+.product-detail__description {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-lg);
+  line-height: 1.7;
+}
+
+.product-detail__packages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.product-detail__package-chip {
+  flex: 1 1 auto;
+  min-width: 70px;
+  padding: var(--space-md);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-chip);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  background: var(--color-surface);
+}
+
+.product-detail__package-chip.selected {
+  border-color: var(--color-primary);
+  background: #f0f7ee;
+}
+
+.product-detail__package-weight {
+  font-weight: 700;
+  font-size: var(--font-size-md);
+}
+
+.product-detail__package-price {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.product-detail__qty-section {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+}
+
+.product-detail__stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.product-detail__stepper-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xl);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.product-detail__stepper-btn:disabled { opacity: 0.3; }
+
+.product-detail__total-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.product-detail__total-price {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.product-detail__b2b-link {
+  display: block;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--space-md);
+}
+
+/* ═══════════════════════════════════════════
+   CROSS-SELL
+   ═══════════════════════════════════════════ */
+.cross-sell {
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-lg);
+}
+
+.cross-sell__title {
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+.cross-sell__track {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: var(--space-sm);
+}
+
+.cross-sell__track::-webkit-scrollbar { display: none; }
+
+.cross-sell__card {
+  flex: 0 0 65%;
+  scroll-snap-align: start;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-md);
+}
+
+.cross-sell__card img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: var(--radius-chip);
+  margin-bottom: var(--space-sm);
+}
+
+.cross-sell__card-title { font-weight: 700; font-size: var(--font-size-sm); }
+.cross-sell__card-price { font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-sm); }
+
+/* ═══════════════════════════════════════════
+   CART & CHECKOUT
+   ═══════════════════════════════════════════ */
+.cart-stepper {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.cart-stepper__step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.cart-stepper__step.active {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.cart-stepper__number {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.cart-stepper__step.active .cart-stepper__number {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.cart-step { display: none; }
+.cart-step.active { display: block; }
+
+.cart-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.cart-item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-sm);
+}
+
+.cart-item__title { font-weight: 700; }
+.cart-item__remove { font-size: var(--font-size-lg); padding: var(--space-xs); color: var(--color-error); }
+
+.cart-item__detail {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.cart-item__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-md);
+}
+
+.cart-item__stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.cart-item__stepper button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-md);
+}
+
+.cart-item__price { font-weight: 700; }
+
+.cart-summary {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.cart-summary__row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-sm);
+}
+
+.cart-summary__row--total {
+  font-weight: 800;
+  font-size: var(--font-size-lg);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.cart-summary__free-note {
+  font-size: var(--font-size-xs);
+  color: var(--color-success);
+  margin-top: var(--space-xs);
+}
+
+/* Empty Cart */
+.empty-cart {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-md);
+}
+
+.empty-cart__icon { font-size: 4rem; margin-bottom: var(--space-lg); }
+.empty-cart__text { font-size: var(--font-size-lg); color: var(--color-text-secondary); margin-bottom: var(--space-xl); }
+
+/* Checkout Form */
+.checkout-form {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.form-group {
+  margin-bottom: var(--space-md);
+}
+
+.form-group__label {
+  display: block;
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.form-group__label .required { color: var(--color-error); }
+
+.form-group__input {
+  width: 100%;
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-bg);
+  transition: border-color var(--transition-fast);
+}
+
+.form-group__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(45,90,39,0.1);
+}
+
+.form-group__input.valid { border-color: var(--color-success); }
+.form-group__input.invalid { border-color: var(--color-error); }
+
+.form-group__feedback {
+  font-size: var(--font-size-xs);
+  margin-top: var(--space-xs);
+  display: none;
+}
+
+.form-group__feedback.error { color: var(--color-error); display: block; }
+.form-group__feedback.success { color: var(--color-success); display: block; }
+
+.checkout-order-summary {
+  background: var(--color-bg);
+  border-radius: var(--radius-card);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.checkout-whatsapp-box {
+  background: #f0faf0;
+  border: 2px solid #25D366;
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  text-align: center;
+}
+
+.checkout-whatsapp-box__text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+/* ═══════════════════════════════════════════
+   STICKY BOTTOM BAR
+   ═══════════════════════════════════════════ */
+.sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--max-width);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+}
+
+.sticky-bar__total { font-weight: 800; font-size: var(--font-size-lg); }
+
+/* ═══════════════════════════════════════════
+   ABOUT PAGE
+   ═══════════════════════════════════════════ */
+.about-hero {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  margin-bottom: var(--space-xl);
+}
+
+.about-hero img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+
+.about-hero__quote {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: #fff;
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  font-style: italic;
+  font-size: var(--font-size-lg);
+}
+
+.about-story {
+  margin-bottom: var(--space-xl);
+  line-height: 1.8;
+}
+
+.about-story p { margin-bottom: var(--space-md); }
+
+.stats-strip {
+  display: flex;
+  justify-content: space-around;
+  gap: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  text-align: center;
+}
+
+.stat-item__number {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.stat-item__label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.about-cta {
+  text-align: center;
+  margin-top: var(--space-xl);
+}
+
+/* ═══════════════════════════════════════════
+   FAQ PAGE
+   ═══════════════════════════════════════════ */
+.faq-list { margin-bottom: var(--space-xl); }
+
+.faq-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  margin-bottom: var(--space-sm);
+  overflow: hidden;
+}
+
+.faq-item__summary {
+  padding: var(--space-lg);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  background: var(--color-surface);
+}
+
+.faq-item__summary::-webkit-details-marker { display: none; }
+
+.faq-item__arrow {
+  transition: transform var(--transition-normal);
+  font-size: var(--font-size-sm);
+}
+
+details[open] .faq-item__arrow { transform: rotate(180deg); }
+
+.faq-item__answer {
+  padding: 0 var(--space-lg) var(--space-lg);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.faq-cta {
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+}
+
+/* ═══════════════════════════════════════════
+   WHOLESALE PAGE
+   ═══════════════════════════════════════════ */
+.wholesale-hero {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.wholesale-hero__title {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.wholesale-hero__text {
+  color: var(--color-text-secondary);
+}
+
+.wholesale-moq {
+  background: #fff8e8;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.wholesale-moq__title { font-weight: 700; margin-bottom: var(--space-xs); }
+.wholesale-moq__text { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+
+.wholesale-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--space-xl);
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.wholesale-table th {
+  background: var(--color-primary);
+  color: #fff;
+  padding: var(--space-md);
+  font-size: var(--font-size-sm);
+  text-align: left;
+}
+
+.wholesale-table td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+.wholesale-table tr:last-child td { border-bottom: none; }
+
+.wholesale-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  text-align: center;
+}
+
+.wholesale-cta {
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+}
+
+/* ═══════════════════════════════════════════
+   CONTACT PAGE
+   ═══════════════════════════════════════════ */
+.contact-whatsapp-card {
+  background: #f0faf0;
+  border: 2px solid #25D366;
+  border-radius: var(--radius-card);
+  padding: var(--space-xl);
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.contact-whatsapp-card__icon { font-size: 3rem; margin-bottom: var(--space-md); }
+.contact-whatsapp-card__title { font-weight: 700; margin-bottom: var(--space-sm); }
+.contact-whatsapp-card__time { font-size: var(--font-size-sm); color: var(--color-text-muted); margin-bottom: var(--space-lg); }
+
+.contact-info-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+.contact-info-card__title {
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.contact-info-card__detail {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-md);
+}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS PAGE
+   ═══════════════════════════════════════════ */
+.testimonials-page__rating-summary {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.testimonials-page__rating-number {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.testimonials-page__rating-count {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.testimonials-page__hero-quote {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  text-align: center;
+  font-size: var(--font-size-lg);
+  font-style: italic;
+  position: relative;
+}
+
+.testimonials-page__hero-quote::before {
+  content: '"';
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-lg);
+  font-size: 4rem;
+  color: var(--color-accent);
+  opacity: 0.3;
+  line-height: 1;
+}
+
+.review-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+.review-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.review-card__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--font-size-lg);
+  flex-shrink: 0;
+}
+
+.review-card__name { font-weight: 600; font-size: var(--font-size-sm); }
+.review-card__city { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.review-card__stars { color: var(--color-accent); font-size: var(--font-size-sm); margin-bottom: var(--space-sm); }
+.review-card__text { color: var(--color-text-secondary); margin-bottom: var(--space-sm); }
+.review-card__product-tag { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+
+.reviews-cta {
+  text-align: center;
+  margin-top: var(--space-xl);
+}
+
+/* ═══════════════════════════════════════════
+   TOAST NOTIFICATION
+   ═══════════════════════════════════════════ */
+.toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  background: var(--color-text);
+  color: #fff;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-card);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  z-index: 300;
+  transition: transform var(--transition-normal);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast__link {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ═══════════════════════════════════════════
+   BACK LINK
+   ═══════════════════════════════════════════ */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-md);
+  padding: var(--space-xs) 0;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE ENHANCEMENTS
+   ═══════════════════════════════════════════ */
+@media (min-width: 480px) {
+  .hero__title { font-size: var(--font-size-3xl); }
+  .product-card--hero { transform: scale(1.03); }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+   HEADER — Sticky, persistent across all pages
+   ═══════════════════════════════════════════ -->
+<header class="header" role="banner">
+  <a href="#" class="header__logo" aria-label="Riz Local — Accueil" data-nav="home">
+    <span class="header__logo-icon">🍚</span> RIZ LOCAL
+  </a>
+  <div class="header__actions">
+    <button class="header__cart-btn" aria-label="Panier" data-nav="cart" id="cartBtn">
+      🛒 <span class="header__cart-count" id="cartCount">0</span>
+    </button>
+    <button class="header__menu-btn" aria-label="Menu" id="menuBtn">☰</button>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════
+   HAMBURGER MENU — Slide-in overlay
+   ═══════════════════════════════════════════ -->
+<div class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+  <nav class="menu-panel">
+    <button class="menu-panel__close" aria-label="Fermer le menu" id="menuClose">✕</button>
+    <ul class="menu-panel__nav" role="list">
+      <li><a href="#" class="menu-panel__link" data-nav="home"><span class="menu-panel__link-icon">🏠</span> Accueil</a></li>
+      <li><a href="#" class="menu-panel__link" data-nav="catalog"><span class="menu-panel__link-icon">🛍️</span> Catalogue</a></li>
+      <li><a href="#" class="menu-panel__link" data-nav="about"><span class="menu-panel__link-icon">👤</span> À Propos</a></li>
+      <li><a href="#" class="menu-panel__link" data-nav="testimonials"><span class="menu-panel__link-icon">⭐</span> Témoignages</a></li>
+      <li><a href="#" class="menu-panel__link" data-nav="faq"><span class="menu-panel__link-icon">❓</span> FAQ</a></li>
+      <li><a href="#" class="menu-panel__link" data-nav="wholesale"><span class="menu-panel__link-icon">🏢</span> Grossistes</a></li>
+      <li><a href="#" class="menu-panel__link" data-nav="contact"><span class="menu-panel__link-icon">📞</span> Contact</a></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- ═══════════════════════════════════════════
+   MAIN CONTENT — Pages shown/hidden via JS (SPA)
+   ═══════════════════════════════════════════ -->
+<main>
+
+<!-- ─────────────────────────────────────────
+   PAGE: HOME (page-home)
+   ───────────────────────────────────────── -->
+<section class="page active" id="page-home" aria-label="Accueil">
+
+  <div class="hero">
+    <div class="hero__badges">
+      <span class="hero__badge">🇨🇮 Riz 100% local</span>
+      <span class="hero__badge">🚚 Livraison Abidjan 24h</span>
+    </div>
+    <h1 class="hero__title">Du champ à votre assiette</h1>
+    <p class="hero__subtitle">Qualité Premium — Riz 100% ivoirien, livré chez vous</p>
+    <button class="btn btn--primary btn--lg" data-nav="catalog">Voir le catalogue</button>
+  </div>
+
+  <div class="testimonial-snippet">
+    <p class="testimonial-snippet__quote">"Je commande pour mon restaurant depuis 6 mois, qualité constante !"</p>
+    <p class="testimonial-snippet__author">— Koffi R., Abidjan</p>
+  </div>
+
+  <div class="value-props">
+    <div class="value-prop">
+      <div class="value-prop__icon">🏪</div>
+      <div class="value-prop__title">Point retrait</div>
+      <div class="value-prop__desc">Abidjan, Cocody</div>
+    </div>
+    <div class="value-prop">
+      <div class="value-prop__icon">🚚</div>
+      <div class="value-prop__title">Livraison</div>
+      <div class="value-prop__desc">Partout en Côte d'Ivoire</div>
+    </div>
+    <div class="value-prop">
+      <div class="value-prop__icon">💳</div>
+      <div class="value-prop__title">Mobile Money</div>
+      <div class="value-prop__desc">Orange, MTN, Wave</div>
+    </div>
+  </div>
+
+  <div class="section-banner section-banner--urgent">
+    <p class="section-banner__title">📦 Stock limité cette semaine</p>
+    <p class="section-banner__text">Commandez avant rupture — récolte en cours</p>
+  </div>
+
+  <div class="products-section" id="homeProducts">
+    <div class="products-section__header">
+      <h2 class="products-section__title">🔥 Le plus commandé</h2>
+    </div>
+  </div>
+
+  <div class="section-banner section-banner--b2b">
+    <p class="section-banner__title">🏢 Vous êtes grossiste ?</p>
+    <p class="section-banner__text">Prix dégressifs à partir de 50 kg. Restaurants, cantines, revendeurs.</p>
+    <button class="btn btn--outline" data-nav="wholesale">Voir les tarifs professionnels</button>
+  </div>
+
+  <div class="testimonial-carousel">
+    <h2 class="testimonial-carousel__title">⭐ Ce que disent nos clients</h2>
+    <div class="testimonial-carousel__track" id="testimonialTrack"></div>
+    <div class="testimonial-carousel__dots" id="testimonialDots"></div>
+  </div>
+
+  <div class="contact-snippet">
+    <h2 class="contact-snippet__title">📞 Contactez-nous</h2>
+    <p class="contact-snippet__info">📍 Abidjan, Cocody</p>
+    <p class="contact-snippet__info">📱 +225 00 00 00 00</p>
+    <div class="contact-snippet__actions">
+      <button class="btn btn--whatsapp btn--sm" id="homeWhatsapp">WhatsApp</button>
+      <a href="tel:+22500000000" class="btn btn--outline btn--sm">Appeler</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ─────────────────────────────────────────
+   PAGE: CATALOG (page-catalog)
+   ───────────────────────────────────────── -->
+<section class="page" id="page-catalog" aria-label="Catalogue">
+  <button class="back-link" data-nav="home">← Retour</button>
+  <h2 style="font-size:var(--font-size-xl);font-weight:800;margin-bottom:var(--space-md);">🛍️ Notre Catalogue</h2>
+  <div class="products-section" id="catalogProducts"></div>
+</section>
+
+<!-- ─────────────────────────────────────────
+   PAGE: PRODUCT DETAIL (page-product)
+   ───────────────────────────────────────── -->
+<section class="page" id="page-product" aria-label="Détail du produit">
+  <button class="back-link" data-nav="catalog">← Retour au catalogue</button>
+
+  <div class="product-detail__carousel">
+    <div class="product-detail__track" id="productCarouselTrack"></div>
+    <div class="product-detail__dots" id="productCarouselDots"></div>
+  </div>
+
+  <h1 class="product-detail__title" id="productTitle"></h1>
+  <p class="product-detail__rating" id="productRating"></p>
+  <p class="product-detail__description" id="productDescription"></p>
+
+  <div class="product-detail__packages" id="productPackages"></div>
+
+  <div class="product-detail__qty-section">
+    <div class="product-detail__stepper">
+      <button class="product-detail__stepper-btn" id="productQtyMinus" aria-label="Réduire la quantité">−</button>
+      <span style="font-weight:700;min-width:24px;text-align:center;" id="productQtyValue">1</span>
+      <button class="product-detail__stepper-btn" id="productQtyPlus" aria-label="Augmenter la quantité">+</button>
+    </div>
+    <div>
+      <span class="product-detail__total-label">Total</span>
+      <div class="product-detail__total-price" id="productTotalPrice"></div>
+    </div>
+  </div>
+
+  <button class="btn btn--primary btn--block btn--lg" id="productAddToCart">Ajouter au panier</button>
+  <a href="#" class="product-detail__b2b-link" data-nav="wholesale">🏢 Achat en gros ? Voir les prix pros →</a>
+
+  <div class="cross-sell">
+    <h3 class="cross-sell__title">🍚 Vous pourriez aussi aimer</h3>
+    <div class="cross-sell__track" id="crossSellTrack"></div>
+  </div>
+
+  <div style="margin-top:var(--space-xl);">
+    <h3>⭐ Avis des clients (24)</h3>
+    <div class="review-card" style="margin-top:var(--space-md);">
+      <div class="review-card__header">
+        <div class="review-card__avatar">J</div>
+        <div>
+          <div class="review-card__name">Jean</div>
+          <div class="review-card__city">Bouaké</div>
+        </div>
+      </div>
+      <div class="review-card__stars">★★★★★</div>
+      <p class="review-card__text">"Qualité au top ! Je recommande vivement ce riz local."</p>
+      <span class="review-card__product-tag">Acheté : Riz Blanc 15kg</span>
+    </div>
+    <a href="#" style="font-size:var(--font-size-sm);color:var(--color-primary);" data-nav="testimonials">Voir tous les avis →</a>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────
+   PAGE: CART (page-cart)
+   ───────────────────────────────────────── -->
+<section class="page" id="page-cart" aria-label="Panier">
+  <button class="back-link" data-nav="catalog">← Retour à la boutique</button>
+
+  <div class="cart-stepper">
+    <span class="cart-stepper__step active" id="stepIndicator1">
+      <span class="cart-stepper__number">1</span> Panier
+    </span>
+    <span class="cart-stepper__step" id="stepIndicator2">
+      <span class="cart-stepper__number">2</span> Infos
+    </span>
+  </div>
+
+  <!-- Step 1: Cart Items -->
+  <div class="cart-step active" id="cartStep1">
+    <h2 style="font-size:var(--font-size-lg);font-weight:700;margin-bottom:var(--space-md);">Votre Panier</h2>
+    <div id="cartItemsContainer"></div>
+    <div class="cart-summary" id="cartSummary"></div>
+    <button class="btn btn--primary btn--block btn--lg" id="cartNextBtn">Étape suivante →</button>
+  </div>
+
+  <!-- Step 2: Checkout Form -->
+  <div class="cart-step" id="cartStep2">
+    <h2 style="font-size:var(--font-size-lg);font-weight:700;margin-bottom:var(--space-md);">📋 Vos informations</h2>
+    <form class="checkout-form" id="checkoutForm" novalidate>
+      <div class="form-group">
+        <label class="form-group__label" for="customerName">Nom complet <span class="required">*</span></label>
+        <input type="text" class="form-group__input" id="customerName" required autocomplete="name" placeholder="Votre nom">
+        <span class="form-group__feedback error" id="nameFeedback">Veuillez entrer votre nom.</span>
+      </div>
+      <div class="form-group">
+        <label class="form-group__label" for="customerPhone">Téléphone WhatsApp <span class="required">*</span></label>
+        <input type="tel" class="form-group__input" id="customerPhone" required autocomplete="tel-national" placeholder="01 23 45 67 89" inputmode="numeric">
+        <span class="form-group__feedback" id="phoneHint" style="color:var(--color-text-muted);display:block;">Ex: 01 23 45 67 89</span>
+        <span class="form-group__feedback error" id="phoneFeedback">Numéro invalide. 10 chiffres commençant par 0.</span>
+      </div>
+      <div class="form-group">
+        <label class="form-group__label" for="customerCity">Ville <span class="required">*</span></label>
+        <input type="text" class="form-group__input" id="customerCity" required autocomplete="address-level2" placeholder="Abidjan, Bouaké...">
+        <span class="form-group__feedback error" id="cityFeedback">Veuillez entrer votre ville.</span>
+      </div>
+      <div class="form-group">
+        <label class="form-group__label" for="customerAddress">Adresse de livraison <span class="required">*</span></label>
+        <input type="text" class="form-group__input" id="customerAddress" required autocomplete="street-address" placeholder="Rue, quartier...">
+        <span class="form-group__feedback error" id="addressFeedback">Veuillez entrer votre adresse.</span>
+      </div>
+      <div class="form-group">
+        <label class="form-group__label" for="customerNote">Note (optionnel)</label>
+        <input type="text" class="form-group__input" id="customerNote" placeholder="Instructions supplémentaires..." maxlength="500">
+      </div>
+    </form>
+
+    <div class="checkout-order-summary" id="checkoutOrderSummary"></div>
+
+    <div class="checkout-whatsapp-box">
+      <p class="checkout-whatsapp-box__text">🔒 Paiement Mobile Money — Les instructions vous seront envoyées par WhatsApp après confirmation.</p>
+      <button class="btn btn--whatsapp btn--block btn--lg" id="whatsappConfirmBtn">📱 Commander via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- Sticky Bar (Step 2 only) -->
+  <div class="sticky-bar" id="checkoutStickyBar" style="display:none;">
+    <span class="sticky-bar__total" id="stickyTotal"></span>
+    <button class="btn btn--whatsapp btn--sm" id="stickyWhatsappBtn">WhatsApp →</button>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────
+   PAGE: ABOUT (page-about)
+   ───────────────────────────────────────── -->
+<section class="page" id="page-about" aria-label="À Propos">
+  <button class="back-link" data-nav="home">← Accueil</button>
+
+  <div class="about-hero">
+    <!--
+      UNSPLASH PLACEHOLDER:
+      Search: "african farmer rice field portrait"
+      Replace src with your founder photo.
+    -->
+    <img src="https://images.unsplash.com/photo-1590682680695-43b964a3ae17?w=800&q=80"
+         alt="Fondateur dans une rizière ivoirienne"
+         loading="lazy"
+         width="400" height="533">
+    <div class="about-hero__quote">
+      "J'ai grandi dans une rizière à Dimbokro. Aujourd'hui, je veux partager le meilleur riz ivoirien avec vous."
+    </div>
+  </div>
+
+  <div class="about-story">
+    <p><strong>Bonjour, je suis [Nom du fondateur].</strong> J'ai passé mon enfance dans les rizières du centre de la Côte d'Ivoire. Mon père et mon grand-père étaient riziculteurs. J'ai vu le riz local perdre sa place face aux importations, alors que notre terroir produit des grains d'une qualité exceptionnelle.</p>
+    <p>En 2015, j'ai décidé de créer Riz Local avec une mission simple : reconnecter les Ivoiriens avec leur riz. Nous travaillons directement avec des producteurs locaux, garantissant une rémunération équitable et une fraîcheur que le riz importé ne peut pas offrir.</p>
+    <p>Chaque grain que vous achetez soutient une famille de producteurs ivoiriens. Merci de faire partie de cette aventure.</p>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="stat-item__number">10+</div>
+      <div class="stat-item__label">ans d'expérience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__number">500+</div>
+      <div class="stat-item__label">clients satisfaits</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__number">20+</div>
+      <div class="stat-item__label">producteurs partenaires</div>
+    </div>
+  </div>
+
+  <div class="about-cta">
+    <button class="btn btn--primary btn--lg" data-nav="catalog">🍚 Voir le catalogue</button>
+    <p style="margin-top:var(--space-md);font-size:var(--font-size-sm);color:var(--color-text-muted);">
+      Ou <a href="#" id="aboutWhatsapp" style="color:var(--color-primary);text-decoration:underline;">échangeons sur WhatsApp</a>
+    </p>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────
+   PAGE: FAQ (page-faq)
+   ───────────────────────────────────────── -->
+<section class="page" id="page-faq" aria-label="FAQ">
+  <button class="back-link" data-nav="home">← Accueil</button>
+  <h2 style="font-size:var(--font-size-xl);font-weight:800;margin-bottom:var(--space-lg);">❓ Foire Aux Questions</h2>
+
+  <div class="faq-list" id="faqList">
+    <details class="faq-item" open>
+      <summary class="faq-item__summary">
+        🚚 Vous livrez partout en Côte d'Ivoire ?
+        <span class="faq-item__arrow">▾</span>
+      </summary>
+      <div class="faq-item__answer">
+        <p>Oui, nous livrons dans tout le pays. Les délais varient selon votre localisation :</p>
+        <ul style="list-style:disc;padding-left:var(--space-lg);margin-top:var(--space-sm);">
+          <li>Abidjan : 24-48h</li>
+          <li>Grandes villes (Bouaké, Yamoussoukro, San Pedro...) : 48-72h</li>
+          <li>Zones rurales : 3-5 jours</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-item__summary">
+        💳 Comment se passe le paiement ?
+        <span class="faq-item__arrow">▾</span>
+      </summary>
+      <div class="faq-item__answer">
+        <p>Le paiement se fait par Mobile Money (Orange Money, MTN Mobile Money, ou Wave). Une fois votre commande confirmée sur WhatsApp, nous vous envoyons les instructions détaillées avec le code marchand pour effectuer le paiement.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-item__summary">
+        📦 Quels sont les formats disponibles ?
+        <span class="faq-item__arrow">▾</span>
+      </summary>
+      <div class="faq-item__answer">
+        <p>Nous proposons des sacs de 1 kg, 5 kg, 15 kg, et 25 kg pour toutes nos variétés. Les prix sont dégressifs : plus le format est grand, plus le prix au kilo est avantageux.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-item__summary">
+        ⏱️ Quel est le délai de livraison ?
+        <span class="faq-item__arrow">▾</span>
+      </summary>
+      <div class="faq-item__answer">
+        <p>Les délais sont généralement de 24-48h à Abidjan, 48-72h dans les grandes villes, et 3-5 jours dans les zones rurales. Nous vous communiquons un délai précis lors de la confirmation de commande sur WhatsApp.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-item__summary">
+        🔄 Puis-je retourner ou échanger du riz ?
+        <span class="faq-item__arrow">▾</span>
+      </summary>
+      <div class="faq-item__answer">
+        <p>Oui, si le produit présente un défaut de qualité, vous pouvez demander un échange ou un remboursement sous 7 jours après réception. Contactez-nous sur WhatsApp pour toute réclamation.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-item__summary">
+        🏢 Y a-t-il des prix pour les grossistes ?
+        <span class="faq-item__arrow">▾</span>
+      </summary>
+      <div class="faq-item__answer">
+        <p>Oui, nous proposons des tarifs dégressifs pour les commandes à partir de 50 kg. Consultez notre <a href="#" data-nav="wholesale" style="color:var(--color-primary);text-decoration:underline;">page Grossistes</a> pour plus d'informations.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-item__summary">
+        📱 Pourquoi dois-je confirmer sur WhatsApp ?
+        <span class="faq-item__arrow">▾</span>
+      </summary>
+      <div class="faq-item__answer">
+        <p>WhatsApp nous permet de vous accompagner personnellement : vérifier votre commande, confirmer les délais, et vous envoyer les instructions de paiement. C'est un service humain, pas un robot !</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="faq-cta">
+    <p style="margin-bottom:var(--space-md);">❓ Vous n'avez pas trouvé de réponse ?</p>
+    <button class="btn btn--whatsapp" id="faqWhatsapp">📱 Contactez-nous sur WhatsApp</button>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────
+   PAGE: WHOLESALE (page-wholesale)
+   ───────────────────────────────────────── -->
+<section class="page" id="page-wholesale" aria-label="Grossistes">
+  <button class="back-link" data-nav="home">← Accueil</button>
+
+  <div class="wholesale-hero">
+    <h1 class="wholesale-hero__title">🏢 Prix de gros pour professionnels</h1>
+    <p class="wholesale-hero__text">Restaurants, cantines, revendeurs, événements</p>
+  </div>
+
+  <div class="wholesale-moq">
+    <p class="wholesale-moq__title">📦 Commande minimum</p>
+    <p class="wholesale-moq__text">50 kg (soit 2 sacs de 25 kg)</p>
+  </div>
+
+  <h3 style="font-weight:700;margin-bottom:var(--space-md);">📋 Grille tarifaire</h3>
+  <div style="overflow-x:auto;">
+    <table class="wholesale-table">
+      <thead>
+        <tr>
+          <th>Variété</th>
+          <th>50 kg</th>
+          <th>100 kg</th>
+          <th>250 kg+</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Riz Blanc Premium</strong></td>
+          <td>1 000 F/kg</td>
+          <td>900 F/kg</td>
+          <td>Sur devis</td>
+        </tr>
+        <tr>
+          <td><strong>Riz Étuvé</strong></td>
+          <td>1 200 F/kg</td>
+          <td>1 100 F/kg</td>
+          <td>Sur devis</td>
+        </tr>
+        <tr>
+          <td><strong>Riz Parfumé</strong></td>
+          <td>1 500 F/kg</td>
+          <td>1 400 F/kg</td>
+          <td>Sur devis</td>
+        </tr>
+        <tr>
+          <td><strong>Riz Complet</strong></td>
+          <td>800 F/kg</td>
+          <td>700 F/kg</td>
+          <td>Sur devis</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="wholesale-stats">
+    <div class="stat-item">
+      <div class="stat-item__number">📦</div>
+      <div class="stat-item__label">X tonnes livrées cette année</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__number">🚛</div>
+      <div class="stat-item__label">Livraison programmée</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__number">📋</div>
+      <div class="stat-item__label">Facture pro fournie</div>
+    </div>
+  </div>
+
+  <div class="wholesale-cta">
+    <p style="font-weight:700;margin-bottom:var(--space-sm);">📱 Prêt à commander ?</p>
+    <p style="font-size:var(--font-size-sm);color:var(--color-text-muted);margin-bottom:var(--space-lg);">Réponse sous 2h en jour ouvré</p>
+    <button class="btn btn--whatsapp btn--block btn--lg" id="wholesaleWhatsapp">📱 Demander un devis sur WhatsApp</button>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────
+   PAGE: CONTACT (page-contact)
+   ───────────────────────────────────────── -->
+<section class="page" id="page-contact" aria-label="Contact">
+  <button class="back-link" data-nav="home">← Accueil</button>
+  <h2 style="font-size:var(--font-size-xl);font-weight:800;margin-bottom:var(--space-lg);">📞 Contactez-nous</h2>
+
+  <div class="contact-whatsapp-card">
+    <div class="contact-whatsapp-card__icon">💬</div>
+    <h3 class="contact-whatsapp-card__title">Discutez avec nous sur WhatsApp</h3>
+    <p class="contact-whatsapp-card__time">🕐 Réponse sous 2h (lun-sam, 8h-18h)</p>
+    <button class="btn btn--whatsapp btn--block btn--lg" id="contactWhatsapp">📱 Ouvrir WhatsApp</button>
+  </div>
+
+  <div class="contact-info-card">
+    <h3 class="contact-info-card__title">📍 Nous trouver</h3>
+    <p class="contact-info-card__detail">Abidjan, Cocody<br>Rue des Jardins, Lot 45</p>
+    <!-- GOOGLE MAPS LINK: Replace with your actual location -->
+    <a href="https://maps.google.com/?q=Cocody+Abidjan+Cote+d+Ivoire"
+       target="_blank" rel="noopener noreferrer"
+       class="btn btn--outline btn--sm">🗺️ Ouvrir dans Google Maps</a>
+  </div>
+
+  <div class="contact-info-card">
+    <h3 class="contact-info-card__title">📞 Par téléphone</h3>
+    <!-- REPLACE: Your business phone number -->
+    <p class="contact-info-card__detail">+225 00 00 00 00</p>
+    <a href="tel:+22500000000" class="btn btn--outline btn--sm">📞 Appeler</a>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────
+   PAGE: TESTIMONIALS (page-testimonials)
+   ───────────────────────────────────────── -->
+<section class="page" id="page-testimonials" aria-label="Témoignages">
+  <button class="back-link" data-nav="home">← Accueil</button>
+
+  <div class="testimonials-page__rating-summary">
+    <div class="testimonials-page__rating-number">⭐ 4.8</div>
+    <div class="testimonials-page__rating-count">(28 avis)</div>
+  </div>
+
+  <div class="testimonials-page__hero-quote">
+    <p>Je commande le riz blanc 25kg pour mon restaurant depuis 6 mois. La qualité est constante et la livraison toujours à l'heure. Mes clients ne voient pas la différence avec le riz importé.</p>
+    <p style="margin-top:var(--space-md);font-weight:600;">— Koffi R., Abidjan</p>
+    <p style="font-size:var(--font-size-xs);color:var(--color-text-muted);">Client depuis 1 an</p>
+  </div>
+
+  <div id="reviewsList"></div>
+
+  <div class="reviews-cta">
+    <p style="margin-bottom:var(--space-md);">📱 Vous avez essayé notre riz ?</p>
+    <button class="btn btn--whatsapp" id="reviewWhatsapp">Laissez votre avis sur WhatsApp</button>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <nav class="footer__links" aria-label="Navigation secondaire">
+    <a href="#" class="footer__link" data-nav="about">À Propos</a>
+    <a href="#" class="footer__link" data-nav="faq">FAQ</a>
+    <a href="#" class="footer__link" data-nav="contact">Contact</a>
+    <a href="#" class="footer__link" data-nav="wholesale">Grossistes</a>
+    <a href="#" class="footer__link" data-nav="testimonials">Témoignages</a>
+  </nav>
+  <p class="footer__bottom">Riz Local © 2026 — Paiement 100% sécurisé 🔒 — Made in 🇨🇮</p>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+   TOAST NOTIFICATION
+   ═══════════════════════════════════════════ -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastMessage"></span>
+  <a href="#" class="toast__link" id="toastLink" data-nav="cart"></a>
+</div>
+
+<!-- ═══════════════════════════════════════════
+   JAVASCRIPT — Config-Driven SPA
+   ═══════════════════════════════════════════ -->
+<script>
+// ═══════════════════════════════════════════
+// CONFIG: CART SCHEMA VERSION
+// Bump this when product IDs change to prevent
+// stale localStorage data from breaking the cart.
+// ═══════════════════════════════════════════
+const CART_VERSION = 1;
+
+// ═══════════════════════════════════════════
+// CONFIG: PRODUCT DATA
+// Update prices, names, and Unsplash URLs here.
+// All PRODUCTS are frozen to prevent accidental
+// mutation at runtime.
+// ═══════════════════════════════════════════
+const PRODUCTS = Object.freeze([
+  {
+    id: 'riz-blanc',
+    name: 'Riz Blanc Premium',
+    description: 'Riz local décortiqué, grain long, parfait pour tous vos plats quotidiens. Décorticage récent pour une fraîcheur optimale.',
+    rating: 4.8,
+    reviewCount: 24,
+    // UNSPLASH PLACEHOLDERS: "white rice grains", "rice bag white"
+    images: Object.freeze([
+      'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&q=80',
+      'https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?w=800&q=80',
+      'https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=800&q=80'
+    ]),
+    // Prices per package size in F CFA
+    packages: Object.freeze({
+      '1kg': 1500,
+      '5kg': 7000,
+      '15kg': 19500,
+      '25kg': 30000
+    })
+  },
+  {
+    id: 'riz-etuve',
+    name: 'Riz Étuvé',
+    description: 'Riz étuvé local, grain ferme qui ne colle pas. Idéal pour les plats en sauce et les grandes tablées.',
+    rating: 4.6,
+    reviewCount: 18,
+    // UNSPLASH PLACEHOLDERS: "parboiled rice", "rice grain closeup"
+    images: Object.freeze([
+      'https://images.unsplash.com/photo-1594144941620-68a7ed48b59f?w=800&q=80',
+      'https://images.unsplash.com/photo-1617196034183-421b4917be92?w=800&q=80',
+      'https://images.unsplash.com/photo-1604329760661-e71dc83f8e26?w=800&q=80'
+    ]),
+    packages: Object.freeze({
+      '1kg': 2000,
+      '5kg': 9000,
+      '15kg': 25500,
+      '25kg': 40000
+    })
+  },
+  {
+    id: 'riz-parfume',
+    name: 'Riz Parfumé',
+    description: 'Riz parfumé local au goût subtil et aromatique. Parfait pour les occasions spéciales et les repas de fête.',
+    rating: 4.9,
+    reviewCount: 15,
+    // UNSPLASH PLACEHOLDERS: "jasmine rice", "fragrant rice"
+    images: Object.freeze([
+      'https://images.unsplash.com/photo-1516684732162-798a0062be99?w=800&q=80',
+      'https://images.unsplash.com/photo-1577130014048-dcf3230564a3?w=800&q=80',
+      'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=800&q=80'
+    ]),
+    packages: Object.freeze({
+      '1kg': 2500,
+      '5kg': 11500,
+      '15kg': 33000,
+      '25kg': 52000
+    })
+  },
+  {
+    id: 'riz-complet',
+    name: 'Riz Complet',
+    description: 'Riz complet local, riche en fibres et nutriments. Pour une alimentation saine sans compromis sur le goût.',
+    rating: 4.5,
+    reviewCount: 12,
+    // UNSPLASH PLACEHOLDERS: "brown rice", "whole grain rice"
+    images: Object.freeze([
+      'https://images.unsplash.com/photo-1619018238194-5c61e0b8f476?w=800&q=80',
+      'https://images.unsplash.com/photo-1585991519035-33841ebd0df9?w=800&q=80',
+      'https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80'
+    ]),
+    packages: Object.freeze({
+      '1kg': 1200,
+      '5kg': 5500,
+      '15kg': 15000,
+      '25kg': 23500
+    })
+  }
+]);
+
+// ═══════════════════════════════════════════
+// CONFIG: TESTIMONIALS
+// ═══════════════════════════════════════════
+const REVIEWS = Object.freeze([
+  { name: 'Aminata', city: 'Yamoussoukro', stars: 5, text: 'Livraison rapide et riz de qualité ! Je recommande.', product: 'Riz Étuvé 15kg' },
+  { name: 'Jean', city: 'Bouaké', stars: 4, text: 'Bon rapport qualité-prix. Je recommande pour les grandes occasions.', product: 'Riz Blanc 25kg' },
+  { name: 'Fatou', city: 'Abidjan', stars: 5, text: 'Le meilleur riz local que j\'ai goûté !', product: 'Riz Parfumé 5kg' },
+  { name: 'Moussa', city: 'Korhogo', stars: 5, text: 'Très satisfait de ma commande. Le riz est frais et bien emballé.', product: 'Riz Complet 15kg' },
+  { name: 'Christine', city: 'San Pedro', stars: 4, text: 'Service client réactif sur WhatsApp. Commande reçue en 3 jours.', product: 'Riz Blanc 15kg' }
+]);
+
+// ═══════════════════════════════════════════
+// CONFIG: WHATSAPP
+// REPLACE with your WhatsApp business number
+// ═══════════════════════════════════════════
+const WHATSAPP_NUMBER = '22500000000'; // <-- REPLACE ME
+
+// ═══════════════════════════════════════════
+// UTILITY: Input Sanitization
+// Trims whitespace, collapses multiple newlines,
+// enforces max length.
+// ═══════════════════════════════════════════
+function sanitize(str, maxLength = 500) {
+  return str
+    .trim()
+    .replace(/\n{3,}/g, '\n\n')
+    .slice(0, maxLength);
+}
+
+// ═══════════════════════════════════════════
+// UTILITY: WhatsApp Deep Link
+// Uses noopener,noreferrer for security.
+// ═══════════════════════════════════════════
+function openWhatsApp(message) {
+  const encoded = encodeURIComponent(message);
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+// ═══════════════════════════════════════════
+// UTILITY: Format currency (F CFA)
+// ═══════════════════════════════════════════
+function formatCFA(amount) {
+  return amount.toLocaleString('fr-FR') + ' F';
+}
+
+// ═══════════════════════════════════════════
+// CART MODULE — localStorage-backed
+// Includes schema validation and versioning.
+// ═══════════════════════════════════════════
+const Cart = (() => {
+  let _items = [];
+
+  // Validate a single cart item against PRODUCTS config
+  function validateItem(item) {
+    if (!item || typeof item !== 'object') return false;
+    if (typeof item.productId !== 'string') return false;
+    if (typeof item.packageSize !== 'string') return false;
+    if (typeof item.quantity !== 'number' || !Number.isInteger(item.quantity) || item.quantity < 1) return false;
+
+    const product = PRODUCTS.find(p => p.id === item.productId);
+    if (!product) return false;
+    if (!(item.packageSize in product.packages)) return false;
+
+    return true;
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem('rizlocal_cart');
+      if (!raw) { _items = []; return; }
+
+      const parsed = JSON.parse(raw);
+
+      // Version check
+      if (parsed._version !== CART_VERSION) {
+        localStorage.removeItem('rizlocal_cart');
+        _items = [];
+        return;
+      }
+
+      // Validate items, drop invalid ones
+      const items = parsed._items || [];
+      _items = items.filter(validateItem);
+      save();
+    } catch (e) {
+      _items = [];
+    }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem('rizlocal_cart', JSON.stringify({
+        _version: CART_VERSION,
+        _items
+      }));
+    } catch (e) {
+      // localStorage full or unavailable — items survive in memory only
+    }
+  }
+
+  function add(productId, packageSize, quantity = 1) {
+    const existing = _items.find(
+      item => item.productId === productId && item.packageSize === packageSize
+    );
+    if (existing) {
+      existing.quantity += quantity;
+    } else {
+      _items.push({ productId, packageSize, quantity });
+    }
+    save();
+  }
+
+  function remove(index) {
+    _items.splice(index, 1);
+    save();
+  }
+
+  function updateQty(index, quantity) {
+    if (quantity < 1) {
+      remove(index);
+      return;
+    }
+    _items[index].quantity = quantity;
+    save();
+  }
+
+  function clear() {
+    _items = [];
+    save();
+  }
+
+  function getItems() {
+    return _items.map(item => {
+      const product = PRODUCTS.find(p => p.id === item.productId);
+      const pricePerUnit = product ? product.packages[item.packageSize] : 0;
+      const total = pricePerUnit * item.quantity;
+      return { ...item, product, pricePerUnit, total };
+    });
+  }
+
+  function getCount() {
+    return _items.reduce((sum, item) => sum + item.quantity, 0);
+  }
+
+  function getSubtotal() {
+    return getItems().reduce((sum, item) => sum + item.total, 0);
+  }
+
+  function getDeliveryFee() {
+    return getSubtotal() >= 50000 ? 0 : 2000;
+  }
+
+  function getTotal() {
+    return getSubtotal() + getDeliveryFee();
+  }
+
+  // Init
+  load();
+
+  return { add, remove, updateQty, clear, getItems, getCount, getSubtotal, getDeliveryFee, getTotal };
+})();
+
+// ═══════════════════════════════════════════
+// UI MODULE: Product Card
+// Used on Homepage, Catalog, etc.
+// ═══════════════════════════════════════════
+function renderProductCard(product, isHero = false) {
+  const prices = Object.entries(product.packages);
+  const defaultPkg = prices[0];
+
+  const card = document.createElement('div');
+  card.className = `product-card${isHero ? ' product-card--hero' : ''}`;
+  card.setAttribute('data-product-id', product.id);
+
+  card.innerHTML = `
+    ${isHero ? '<span class="product-card__badge">🔥 Le plus commandé</span>' : ''}
+    <img src="${product.images[0]}?w=400&q=60"
+         alt="${product.name}"
+         class="product-card__image"
+         loading="lazy"
+         width="400" height="300"
+         style="background:#f0f0ec;">
+    <h3 class="product-card__title">${product.name}</h3>
+    <p class="product-card__rating">
+      <span class="product-card__rating-stars">${'★'.repeat(Math.round(product.rating))}${'☆'.repeat(5 - Math.round(product.rating))}</span>
+      ${product.rating} (${product.reviewCount} avis)
+    </p>
+    <div class="product-card__packages">
+      ${prices.map(([size, price]) => `
+        <button class="product-card__package-chip${size === defaultPkg[0] ? ' selected' : ''}"
+                data-size="${size}" data-price="${price}">
+          ${size} — ${formatCFA(price)}
+        </button>
+      `).join('')}
+    </div>
+    <div class="product-card__qty-row">
+      <div class="product-card__stepper">
+        <button class="product-card__stepper-btn" data-action="minus" aria-label="Réduire la quantité">−</button>
+        <span class="product-card__stepper-value">1</span>
+        <button class="product-card__stepper-btn" data-action="plus" aria-label="Augmenter la quantité">+</button>
+      </div>
+      <span class="product-card__total">${formatCFA(defaultPkg[1])}</span>
+    </div>
+    <button class="btn btn--primary btn--block btn--sm" style="margin-top:var(--space-sm);" data-action="add-to-cart">
+      Ajouter ${defaultPkg[0]} — ${formatCFA(defaultPkg[1])}
+    </button>
+  `;
+
+  // State
+  let selectedSize = defaultPkg[0];
+  let selectedPrice = defaultPkg[1];
+  let quantity = 1;
+
+  const chips = card.querySelectorAll('.product-card__package-chip');
+  const minusBtn = card.querySelector('[data-action="minus"]');
+  const plusBtn = card.querySelector('[data-action="plus"]');
+  const qtyDisplay = card.querySelector('.product-card__stepper-value');
+  const totalDisplay = card.querySelector('.product-card__total');
+  const addBtn = card.querySelector('[data-action="add-to-cart"]');
+  const img = card.querySelector('img');
+
+  img.addEventListener('click', () => {
+    navigateTo('product', { productId: product.id });
+  });
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      selectedSize = chip.dataset.size;
+      selectedPrice = parseInt(chip.dataset.price);
+      quantity = 1;
+      qtyDisplay.textContent = quantity;
+      updateDisplay();
+    });
+  });
+
+  minusBtn.addEventListener('click', () => {
+    if (quantity > 1) { quantity--; qtyDisplay.textContent = quantity; updateDisplay(); }
+  });
+
+  plusBtn.addEventListener('click', () => {
+    quantity++; qtyDisplay.textContent = quantity; updateDisplay();
+  });
+
+  function updateDisplay() {
+    const total = selectedPrice * quantity;
+    totalDisplay.textContent = formatCFA(total);
+    addBtn.textContent = `Ajouter ${selectedSize} — ${formatCFA(total)}`;
+  }
+
+  addBtn.addEventListener('click', () => {
+    Cart.add(product.id, selectedSize, quantity);
+    updateCartUI();
+    showToast(`✓ ${product.name} ${selectedSize} ajouté`);
+    addBtn.classList.add('btn--checkmark');
+    addBtn.textContent = '✓ Ajouté !';
+    setTimeout(() => {
+      addBtn.classList.remove('btn--checkmark');
+      updateDisplay();
+    }, 1500);
+  });
+
+  return card;
+}
+
+// ═══════════════════════════════════════════
+// UI: Mini product card (cross-sell / empty cart)
+// ═══════════════════════════════════════════
+function renderMiniProductCard(product) {
+  const card = document.createElement('div');
+  card.className = 'cross-sell__card';
+  const firstPkg = Object.entries(product.packages)[0];
+  card.innerHTML = `
+    <img src="${product.images[0]}?w=300&q=50"
+         alt="${product.name}"
+         loading="lazy"
+         width="150" height="113"
+         style="background:#f0f0ec;">
+    <div class="cross-sell__card-title">${product.name}</div>
+    <div class="cross-sell__card-price">Dès ${formatCFA(firstPkg[1])} / ${firstPkg[0]}</div>
+    <button class="btn btn--outline btn--sm btn--block" data-nav="product" data-product-id="${product.id}">Voir →</button>
+  `;
+  return card;
+}
+
+// ═══════════════════════════════════════════
+// UI: Render homepage products (1 hero + rest)
+// ═══════════════════════════════════════════
+function renderHomeProducts() {
+  const container = document.getElementById('homeProducts');
+  const existingCards = container.querySelectorAll('.product-card');
+  existingCards.forEach(c => c.remove());
+  if (PRODUCTS.length > 0) {
+    container.appendChild(renderProductCard(PRODUCTS[0], true));
+    PRODUCTS.slice(1).forEach(p => container.appendChild(renderProductCard(p)));
+  }
+}
+
+// ═══════════════════════════════════════════
+// UI: Render catalog (all products)
+// ═══════════════════════════════════════════
+function renderCatalogProducts() {
+  const container = document.getElementById('catalogProducts');
+  container.innerHTML = '';
+  PRODUCTS.forEach(p => container.appendChild(renderProductCard(p)));
+}
+
+// ═══════════════════════════════════════════
+// UI: Render testimonials carousel
+// ═══════════════════════════════════════════
+function renderTestimonials() {
+  const track = document.getElementById('testimonialTrack');
+  const dots = document.getElementById('testimonialDots');
+  if (!track || !dots) return;
+
+  track.innerHTML = REVIEWS.map(r => `
+    <div class="testimonial-card">
+      <div class="testimonial-card__stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
+      <p class="testimonial-card__text">"${r.text}"</p>
+      <p class="testimonial-card__author">— ${r.name}, ${r.city}</p>
+    </div>
+  `).join('');
+
+  dots.innerHTML = REVIEWS.map((_, i) =>
+    `<span class="testimonial-carousel__dot${i === 0 ? ' active' : ''}"></span>`
+  ).join('');
+
+  track.addEventListener('scroll', () => {
+    const index = Math.round(track.scrollLeft / track.offsetWidth);
+    dots.querySelectorAll('.testimonial-carousel__dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+    });
+  });
+}
+
+// ═══════════════════════════════════════════
+// UI: Render reviews list (Testimonials page)
+// ═══════════════════════════════════════════
+function renderReviewsList() {
+  const container = document.getElementById('reviewsList');
+  if (!container) return;
+
+  container.innerHTML = REVIEWS.map(r => `
+    <div class="review-card">
+      <div class="review-card__header">
+        <div class="review-card__avatar">${r.name.charAt(0)}</div>
+        <div>
+          <div class="review-card__name">${r.name}</div>
+          <div class="review-card__city">${r.city}</div>
+        </div>
+      </div>
+      <div class="review-card__stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
+      <p class="review-card__text">"${r.text}"</p>
+      <span class="review-card__product-tag">Acheté : ${r.product}</span>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════
+// UI: Render Cart
+// ═══════════════════════════════════════════
+function renderCart() {
+  const itemsContainer = document.getElementById('cartItemsContainer');
+  const summaryContainer = document.getElementById('cartSummary');
+  if (!itemsContainer || !summaryContainer) return;
+
+  const items = Cart.getItems();
+
+  if (items.length === 0) {
+    itemsContainer.innerHTML = `
+      <div class="empty-cart">
+        <div class="empty-cart__icon">🛒</div>
+        <p class="empty-cart__text">Votre panier est vide</p>
+        <button class="btn btn--primary" data-nav="catalog">🛍️ Parcourir le catalogue</button>
+      </div>
+      <h3 style="font-weight:700;margin-top:var(--space-xl);margin-bottom:var(--space-md);">🔥 Nos meilleures ventes</h3>
+      <div class="cross-sell__track" id="emptyCartCrossSell"></div>
+    `;
+    summaryContainer.innerHTML = '';
+
+    const crossSellTrack = document.getElementById('emptyCartCrossSell');
+    if (crossSellTrack) {
+      PRODUCTS.slice(0, 3).forEach(p => crossSellTrack.appendChild(renderMiniProductCard(p)));
+    }
+    return;
+  }
+
+  itemsContainer.innerHTML = items.map((item, index) => `
+    <div class="cart-item">
+      <div class="cart-item__header">
+        <div>
+          <span class="cart-item__title">${item.product.name}</span>
+          <span class="cart-item__detail"> — ${item.packageSize}</span>
+        </div>
+        <button class="cart-item__remove" data-remove="${index}" aria-label="Supprimer">🗑</button>
+      </div>
+      <p class="cart-item__detail">${formatCFA(item.pricePerUnit)} × ${item.quantity} sac${item.quantity > 1 ? 's' : ''}</p>
+      <div class="cart-item__bottom">
+        <div class="cart-item__stepper">
+          <button data-qty="${index}" data-action="minus" aria-label="Réduire">−</button>
+          <span>${item.quantity}</span>
+          <button data-qty="${index}" data-action="plus" aria-label="Augmenter">+</button>
+        </div>
+        <span class="cart-item__price">${formatCFA(item.total)}</span>
+      </div>
+    </div>
+  `).join('');
+
+  // Remove
+  itemsContainer.querySelectorAll('.cart-item__remove').forEach(btn => {
+    btn.addEventListener('click', () => {
+      Cart.remove(parseInt(btn.dataset.remove));
+      renderCart();
+      updateCartUI();
+    });
+  });
+
+  // Quantity
+  itemsContainer.querySelectorAll('[data-qty]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const index = parseInt(btn.dataset.qty);
+      const item = Cart._items;
+      const delta = btn.dataset.action === 'plus' ? 1 : -1;
+      Cart.updateQty(index, item[index].quantity + delta);
+      renderCart();
+      updateCartUI();
+    });
+  });
+
+  // Summary
+  const subtotal = Cart.getSubtotal();
+  const delivery = Cart.getDeliveryFee();
+  const total = Cart.getTotal();
+  summaryContainer.innerHTML = `
+    <div class="cart-summary__row"><span>Sous-total</span><span>${formatCFA(subtotal)}</span></div>
+    <div class="cart-summary__row"><span>Livraison</span><span>${delivery === 0 ? 'Offerte' : formatCFA(delivery)}</span></div>
+    ${delivery > 0 ? `<p class="cart-summary__free-note">🚚 Offert dès 50 000 F d'achat</p>` : ''}
+    <div class="cart-summary__row cart-summary__row--total"><span>Total</span><span>${formatCFA(total)}</span></div>
+  `;
+}
+
+// ═══════════════════════════════════════════
+// UI: Render product detail page
+// ═══════════════════════════════════════════
+let currentProductId = null;
+
+function renderProductDetail(productId) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+
+  currentProductId = productId;
+  const prices = Object.entries(product.packages);
+
+  document.getElementById('productTitle').textContent = product.name;
+  document.getElementById('productRating').innerHTML = `
+    <span class="product-card__rating-stars">${'★'.repeat(Math.round(product.rating))}${'☆'.repeat(5 - Math.round(product.rating))}</span>
+    ${product.rating} (${product.reviewCount} avis)
+  `;
+  document.getElementById('productDescription').textContent = product.description;
+
+  // Image Carousel
+  const track = document.getElementById('productCarouselTrack');
+  const dots = document.getElementById('productCarouselDots');
+  track.innerHTML = product.images.map(url => `
+    <div class="product-detail__slide">
+      <img src="${url}?w=800&q=80" alt="${product.name}" loading="lazy" width="400" height="300">
+    </div>
+  `).join('');
+  dots.innerHTML = product.images.map((_, i) =>
+    `<span class="product-detail__dot${i === 0 ? ' active' : ''}"></span>`
+  ).join('');
+  track.addEventListener('scroll', () => {
+    const index = Math.round(track.scrollLeft / track.offsetWidth);
+    dots.querySelectorAll('.product-detail__dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+    });
+  });
+
+  // Package Chips
+  const packagesDiv = document.getElementById('productPackages');
+  packagesDiv.innerHTML = prices.map(([size, price], i) => `
+    <button class="product-detail__package-chip${i === 0 ? ' selected' : ''}"
+            data-size="${size}" data-price="${price}">
+      <div class="product-detail__package-weight">${size}</div>
+      <div class="product-detail__package-price">${formatCFA(price)}</div>
+    </button>
+  `).join('');
+
+  let selectedSize = prices[0][0];
+  let selectedPrice = prices[0][1];
+  let qty = 1;
+
+  const qtyValue = document.getElementById('productQtyValue');
+  const totalPrice = document.getElementById('productTotalPrice');
+  const addBtn = document.getElementById('productAddToCart');
+
+  function updateDetailTotal() {
+    const total = selectedPrice * qty;
+    totalPrice.textContent = formatCFA(total);
+    addBtn.textContent = `Ajouter ${qty} sac${qty > 1 ? 's' : ''} de ${selectedSize} — ${formatCFA(total)}`;
+  }
+
+  packagesDiv.querySelectorAll('.product-detail__package-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      packagesDiv.querySelectorAll('.product-detail__package-chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      selectedSize = chip.dataset.size;
+      selectedPrice = parseInt(chip.dataset.price);
+      qty = 1;
+      qtyValue.textContent = qty;
+      updateDetailTotal();
+    });
+  });
+
+  document.getElementById('productQtyMinus').onclick = () => {
+    if (qty > 1) { qty--; qtyValue.textContent = qty; updateDetailTotal(); }
+  };
+  document.getElementById('productQtyPlus').onclick = () => {
+    qty++; qtyValue.textContent = qty; updateDetailTotal();
+  };
+
+  addBtn.onclick = () => {
+    Cart.add(product.id, selectedSize, qty);
+    updateCartUI();
+    showToast(`✓ ${product.name} ${selectedSize} ajouté`);
+    addBtn.classList.add('btn--checkmark');
+    addBtn.textContent = '✓ Ajouté !';
+    setTimeout(() => {
+      addBtn.classList.remove('btn--checkmark');
+      updateDetailTotal();
+    }, 1500);
+  };
+
+  updateDetailTotal();
+
+  // Cross-sell
+  const crossSellTrack = document.getElementById('crossSellTrack');
+  crossSellTrack.innerHTML = '';
+  PRODUCTS.filter(p => p.id !== productId).forEach(p => {
+    crossSellTrack.appendChild(renderMiniProductCard(p));
+  });
+}
+
+// ═══════════════════════════════════════════
+// UI: Toast
+// ═══════════════════════════════════════════
+let toastTimer;
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  const msgEl = document.getElementById('toastMessage');
+  const linkEl = document.getElementById('toastLink');
+  msgEl.textContent = message;
+  linkEl.textContent = 'Voir le panier →';
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ═══════════════════════════════════════════
+// UI: Update cart count in header
+// ═══════════════════════════════════════════
+function updateCartUI() {
+  const count = Cart.getCount();
+  const countEl = document.getElementById('cartCount');
+  countEl.textContent = count;
+  countEl.classList.add('bump');
+  setTimeout(() => countEl.classList.remove('bump'), 300);
+}
+
+// ═══════════════════════════════════════════
+// UI: Render checkout step 2 summary
+// ═══════════════════════════════════════════
+function renderCheckoutStep2() {
+  const summaryEl = document.getElementById('checkoutOrderSummary');
+  const items = Cart.getItems();
+  let html = '<h4 style="font-weight:700;margin-bottom:var(--space-sm);">📦 Récapitulatif</h4>';
+
+  items.forEach(item => {
+    html += `<div style="display:flex;justify-content:space-between;font-size:var(--font-size-sm);margin-bottom:var(--space-xs);">
+      <span>${item.product.name} ${item.packageSize} × ${item.quantity}</span>
+      <span>${formatCFA(item.total)}</span>
+    </div>`;
+  });
+
+  const delivery = Cart.getDeliveryFee();
+  html += `<div style="display:flex;justify-content:space-between;font-size:var(--font-size-sm);margin-top:var(--space-sm);padding-top:var(--space-sm);border-top:1px solid var(--color-border);">
+    <span>Livraison${delivery === 0 ? ' (offerte)' : ''}</span><span>${delivery === 0 ? '0 F' : formatCFA(delivery)}</span>
+  </div>`;
+
+  const total = Cart.getTotal();
+  html += `<div style="display:flex;justify-content:space-between;font-weight:800;font-size:var(--font-size-lg);margin-top:var(--space-sm);">
+    <span>TOTAL</span><span>${formatCFA(total)}</span>
+  </div>`;
+
+  summaryEl.innerHTML = html;
+  document.getElementById('stickyTotal').textContent = `Total: ${formatCFA(total)}`;
+}
+
+// ═══════════════════════════════════════════
+// UI: Build WhatsApp order message
+// ═══════════════════════════════════════════
+function buildOrderMessage(formData) {
+  const items = Cart.getItems();
+  let msg = 'Bonjour Riz Local,\n\nJe souhaite commander :\n';
+
+  items.forEach(item => {
+    msg += `- ${item.quantity}x ${item.product.name} ${item.packageSize} (${formatCFA(item.total)})\n`;
+  });
+
+  const delivery = Cart.getDeliveryFee();
+  const total = Cart.getTotal();
+  msg += `\nSous-total : ${formatCFA(Cart.getSubtotal())}`;
+  if (delivery > 0) msg += `\nLivraison : ${formatCFA(delivery)}`;
+  msg += `\nTotal : ${formatCFA(total)}`;
+  msg += `\n\nLivraison à : ${formData.city}`;
+  msg += `\nAdresse : ${formData.address}`;
+  msg += `\n\nNom : ${formData.name}`;
+  msg += `\nTél : ${formData.phone}`;
+  if (formData.note) msg += `\nNote : ${formData.note}`;
+  msg += '\n\nCode transaction : [À compléter après paiement]';
+
+  return msg;
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION — SPA Router
+// ═══════════════════════════════════════════
+function navigateTo(page, params = {}) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(`page-${page}`);
+  if (target) target.classList.add('active');
+
+  switch (page) {
+    case 'home':          renderHomeProducts(); break;
+    case 'catalog':       renderCatalogProducts(); break;
+    case 'product':       if (params.productId) renderProductDetail(params.productId); break;
+    case 'cart':
+      renderCart();
+      renderCheckoutStep2();
+      document.getElementById('cartStep1').classList.add('active');
+      document.getElementById('cartStep2').classList.remove('active');
+      document.getElementById('stepIndicator1').classList.add('active');
+      document.getElementById('stepIndicator2').classList.remove('active');
+      document.getElementById('checkoutStickyBar').style.display = 'none';
+      break;
+    case 'testimonials':  renderReviewsList(); break;
+  }
+
+  window.scrollTo(0, 0);
+  document.getElementById('menuOverlay').classList.remove('open');
+}
+
+// ═══════════════════════════════════════════
+// EVENT DELEGATION — Navigation clicks
+// ═══════════════════════════════════════════
+document.addEventListener('click', (e) => {
+  const navLink = e.target.closest('[data-nav]');
+  if (navLink) {
+    e.preventDefault();
+    const page = navLink.dataset.nav;
+    const productId = navLink.dataset.productId;
+    navigateTo(page, { productId });
+  }
+});
+
+// ═══════════════════════════════════════════
+// CART STEP NAVIGATION
+// ═══════════════════════════════════════════
+document.getElementById('cartNextBtn').addEventListener('click', () => {
+  if (Cart.getCount() === 0) return;
+  document.getElementById('cartStep1').classList.remove('active');
+  document.getElementById('cartStep2').classList.add('active');
+  document.getElementById('stepIndicator1').classList.remove('active');
+  document.getElementById('stepIndicator2').classList.add('active');
+  document.getElementById('checkoutStickyBar').style.display = 'flex';
+  renderCheckoutStep2();
+});
+
+// ═══════════════════════════════════════════
+// FORM VALIDATION — Phone (Ivorian format)
+// ═══════════════════════════════════════════
+function validatePhone(phone) {
+  return /^0\d{9}$/.test(phone.replace(/\s/g, ''));
+}
+
+document.getElementById('customerPhone').addEventListener('input', () => {
+  const input = document.getElementById('customerPhone');
+  const phone = input.value.trim();
+  const feedback = document.getElementById('phoneFeedback');
+  const hint = document.getElementById('phoneHint');
+
+  if (phone.length > 0 && !validatePhone(phone)) {
+    input.classList.add('invalid');
+    input.classList.remove('valid');
+    feedback.style.display = 'block';
+    if (hint) hint.style.display = 'none';
+  } else if (phone.length >= 10 && validatePhone(phone)) {
+    input.classList.add('valid');
+    input.classList.remove('invalid');
+    feedback.style.display = 'none';
+    if (hint) hint.style.display = 'none';
+  } else {
+    input.classList.remove('valid', 'invalid');
+    feedback.style.display = 'none';
+    if (hint) hint.style.display = 'block';
+  }
+});
+
+// ═══════════════════════════════════════════
+// WHATSAPP CONFIRMATION — Checkout
+// ═══════════════════════════════════════════
+function handleCheckoutConfirm() {
+  const name = sanitize(document.getElementById('customerName').value, 100);
+  const phone = sanitize(document.getElementById('customerPhone').value, 15);
+  const city = sanitize(document.getElementById('customerCity').value, 100);
+  const address = sanitize(document.getElementById('customerAddress').value, 200);
+  const note = sanitize(document.getElementById('customerNote').value, 500);
+
+  let valid = true;
+
+  if (!name) {
+    document.getElementById('nameFeedback').style.display = 'block';
+    document.getElementById('customerName').classList.add('invalid');
+    valid = false;
+  } else {
+    document.getElementById('nameFeedback').style.display = 'none';
+    document.getElementById('customerName').classList.remove('invalid');
+  }
+
+  if (!validatePhone(phone)) {
+    document.getElementById('phoneFeedback').style.display = 'block';
+    if (document.getElementById('phoneHint')) document.getElementById('phoneHint').style.display = 'none';
+    document.getElementById('customerPhone').classList.add('invalid');
+    valid = false;
+  }
+
+  if (!city) {
+    document.getElementById('cityFeedback').style.display = 'block';
+    document.getElementById('customerCity').classList.add('invalid');
+    valid = false;
+  } else {
+    document.getElementById('cityFeedback').style.display = 'none';
+    document.getElementById('customerCity').classList.remove('invalid');
+  }
+
+  if (!address) {
+    document.getElementById('addressFeedback').style.display = 'block';
+    document.getElementById('customerAddress').classList.add('invalid');
+    valid = false;
+  } else {
+    document.getElementById('addressFeedback').style.display = 'none';
+    document.getElementById('customerAddress').classList.remove('invalid');
+  }
+
+  if (!valid) return;
+
+  const message = buildOrderMessage({ name, phone, city, address, note });
+  openWhatsApp(message);
+  Cart.clear();
+  updateCartUI();
+  navigateTo('home');
+}
+
+document.getElementById('whatsappConfirmBtn').addEventListener('click', handleCheckoutConfirm);
+document.getElementById('stickyWhatsappBtn').addEventListener('click', handleCheckoutConfirm);
+
+// ═══════════════════════════════════════════
+// HAMBURGER MENU
+// ═══════════════════════════════════════════
+document.getElementById('menuBtn').addEventListener('click', () => {
+  document.getElementById('menuOverlay').classList.add('open');
+});
+document.getElementById('menuClose').addEventListener('click', () => {
+  document.getElementById('menuOverlay').classList.remove('open');
+});
+document.getElementById('menuOverlay').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) document.getElementById('menuOverlay').classList.remove('open');
+});
+
+// ═══════════════════════════════════════════
+// FAQ ACCORDION — Auto-close polyfill
+// ═══════════════════════════════════════════
+document.querySelectorAll('.faq-item').forEach(details => {
+  details.addEventListener('toggle', () => {
+    if (details.open) {
+      const parent = details.parentElement;
+      parent.querySelectorAll('.faq-item').forEach(sibling => {
+        if (sibling !== details && sibling.open) sibling.open = false;
+      });
+    }
+  });
+});
+
+// ═══════════════════════════════════════════
+// WHATSAPP BUTTONS — Various pages
+// ═══════════════════════════════════════════
+document.getElementById('homeWhatsapp').addEventListener('click', () => {
+  openWhatsApp('Bonjour Riz Local, je suis intéressé par votre riz !');
+});
+
+document.getElementById('faqWhatsapp').addEventListener('click', () => {
+  openWhatsApp('Bonjour Riz Local, j\'ai une question concernant vos produits.');
+});
+
+document.getElementById('aboutWhatsapp').addEventListener('click', (e) => {
+  e.preventDefault();
+  openWhatsApp('Bonjour Riz Local, j\'ai lu votre histoire et je souhaite en savoir plus.');
+});
+
+document.getElementById('contactWhatsapp').addEventListener('click', () => {
+  openWhatsApp('Bonjour Riz Local, je souhaite vous contacter.');
+});
+
+document.getElementById('reviewWhatsapp').addEventListener('click', () => {
+  openWhatsApp('Bonjour Riz Local,\n\nVoici mon avis :\n⭐/5 — [Votre commentaire]\n\nProduit acheté : [à préciser]\n\n— [Votre prénom], [Ville]');
+});
+
+document.getElementById('wholesaleWhatsapp').addEventListener('click', () => {
+  openWhatsApp('Bonjour Riz Local,\n\nJe souhaite un devis pour :\n- Variété : [à préciser]\n- Quantité : [à préciser] kg\n- Livraison à : [ville]\n\nSociété : [Nom]\nTél : [Numéro]');
+});
+
+// ═══════════════════════════════════════════
+// INITIALIZATION
+// ═══════════════════════════════════════════
+function init() {
+  updateCartUI();
+  renderHomeProducts();
+  renderTestimonials();
+  renderReviewsList();
+}
+
+// ═══════════════════════════════════════════
+// PWA — Register external Service Worker
+// Create a sw.js file at root: see sw.js
+// ═══════════════════════════════════════════
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {
+    // Site works without SW — offline cache is a bonus
+  });
+}
+
+// ═══════════════════════════════════════════
+// START
+// ═══════════════════════════════════════════
+init();
+
+console.log('🍚 Riz Local — Site prêt.');
+console.log('📝 Produits:', PRODUCTS.length);
+console.log('🛒 Panier:', Cart.getCount());
+console.log('💬 WhatsApp:', WHATSAPP_NUMBER === '22500000000' ? '⚠️ Numéro à configurer' : WHATSAPP_NUMBER);
+console.log('🖼️ Images: Placeholders Unsplash — remplacer avant production.');
+</script>
+</body>
+</html>
